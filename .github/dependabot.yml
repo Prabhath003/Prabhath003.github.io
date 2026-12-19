@@ -1,28 +1,34 @@
 version: 2
 updates:
-  # 1. Keep npm dependencies up to date
+  # npm dependencies: minor/patch updates grouped into one weekly PR
   - package-ecosystem: "npm"
-    directory: "/" # Location of package.json
+    directory: "/"
     schedule:
-      interval: "weekly" # or "daily"
-    open-pull-requests-limit: 10
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
     commit-message:
       prefix: "deps"
       include: "scope"
-    allow:
-      - dependency-type: "all"
-    # Optional: if you use versioning ranges like ^ or ~, this ensures minor/patch updates are auto-merged
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
     ignore:
+      # Major bumps of these need manual migration work
       - dependency-name: "typescript"
-        # optionally ignore major TS bumps if you want to control those manually
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
 
-  # 2. Keep GitHub Actions up to date (if you use workflows)
+  # GitHub Actions used in workflows
   - package-ecosystem: "github-actions"
-    directory: "/" # Location of workflow files in .github/workflows
+    directory: "/"
     schedule:
       interval: "weekly"
+      day: "monday"
     open-pull-requests-limit: 5
     commit-message:
       prefix: "ci"
-      include: "scope"
+    groups:
+      actions:
+        patterns: ["*"]

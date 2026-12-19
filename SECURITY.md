@@ -1,21 +1,13 @@
 # Security Policy
 
-## Supported Versions
+This repository is a static personal website. Only the latest version on the
+`main` branch (deployed to https://prabhath003.github.io) is supported.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+## Reporting a vulnerability
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+Please **do not open a public issue**. Instead, report it privately through
+GitHub's [private vulnerability reporting](https://github.com/Prabhath003/prabhath003.github.io/security/advisories/new)
+or by email to the address on the site's Contact page.
 
-## Reporting a Vulnerability
-
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+You can expect an acknowledgement within a few days. Dependency updates are
+handled automatically by Dependabot.
