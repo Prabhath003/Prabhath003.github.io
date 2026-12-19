@@ -75,7 +75,7 @@ export function IntroSection({ start = true }: IntroSectionProps) {
 
       {/* Name with orbiting photo */}
       <motion.div variants={itemVariants} className="flex w-full items-center gap-6">
-        <div className="relative m-3 h-20 w-20 flex-shrink-0">
+        <div className="relative m-3 h-20 w-20 flex-shrink-0 sm:h-24 sm:w-24">
           <span className="orbit" aria-hidden />
           <span className="orbit orbit-2" aria-hidden />
           <div className="corona-pulse relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border-2 border-gold/60 bg-gradient-to-br from-gold/30 via-sun/20 to-flare/20">
@@ -84,10 +84,10 @@ export function IntroSection({ start = true }: IntroSectionProps) {
             ) : (
               // eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer
               <img
-                src="/profile.png"
+                src="/profile.webp"
                 alt={PROFILE.name}
-                width={80}
-                height={80}
+                width={96}
+                height={96}
                 className="h-full w-full object-cover"
                 onError={() => setImageFailed(true)}
               />
