@@ -1,57 +1,98 @@
 "use client";
 
+import { Award, GraduationCap, Sparkles, Users } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/ui/Reveal";
+import { ACHIEVEMENTS, EDUCATION, LEADERSHIP } from "@/lib/constants/profile";
+
+const WHAT_I_DO = [
+  "Build agentic AI systems that plan, use tools (terminal, web) and act autonomously",
+  "Fine-tune Small Language Models to reason over knowledge-graph ontologies",
+  "Design RAG systems and knowledge-graph-powered semantic search",
+  "Ship low-latency voice AI and GPU-efficient inference pipelines",
+  "Research coreference resolution and entity linking for knowledge-aware retrieval",
+];
+
+function SectionTitle({ icon: Icon, children }: { icon: typeof Award; children: React.ReactNode }) {
+  return (
+    <h2 className="mb-4 mt-10 flex items-center gap-2 text-xl font-bold text-fg">
+      <Icon size={20} className="text-sun" />
+      {children}
+    </h2>
+  );
+}
 
 /**
- * About Page
- * Personal information and background
+ * About Page — background, education, achievements and leadership (source: resume)
  */
 export default function AboutPage() {
   return (
     <PageLayout title="About Me">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="space-y-6"
-      >
-        <div className="prose prose-slate max-w-none">
-          <p className="text-lg text-slate-700 leading-relaxed">
-            ML Research Engineer with expertise in <strong>LLM reasoning</strong>, <strong>Agentic AI systems</strong>, <strong>Knowledge Graphs</strong>, and <strong>RAG architectures</strong>. Specialized in fine-tuning Small Language Models and designing <strong>graph-augmented retrieval systems</strong> to reduce hallucinations and improve factual grounding.
-          </p>
+      <Reveal className="space-y-4 text-lg leading-relaxed text-muted">
+        <p>
+          I&apos;m a <strong className="text-fg">Machine Learning Engineer</strong> working on{" "}
+          <strong className="text-fg">LLM systems</strong>, <strong className="text-fg">agentic AI</strong> and{" "}
+          <strong className="text-fg">knowledge graphs</strong>. As a{" "}
+          <strong className="text-fg">Founding ML Engineer at GiKA.ai</strong>, I build agents that plan and act
+          with real tools, fine-tune small language models for knowledge-aware reasoning, and design
+          graph-augmented retrieval that reduces hallucinations.
+        </p>
+        <p>
+          Before that I did computer-vision research at OnePlus/Oppo R&amp;D, where I contributed to an ICCV&apos;23
+          workshop paper and compressed models 8x for edge devices. I care about AI that is trustworthy,
+          interpretable and efficient enough to ship.
+        </p>
+      </Reveal>
 
-          <p className="text-lg text-slate-700 leading-relaxed">
-            Proven track record building <strong>scalable inference pipelines</strong>, <strong>autonomous agents</strong>, <strong>semantic search engines</strong>, and <strong>knowledge-aware retrieval systems</strong>. Currently a <strong>Founding ML Engineer at GiKA.ai</strong>, working on cutting-edge AI solutions that bridge advanced AI research with commercial applications.
-          </p>
+      <Reveal>
+        <SectionTitle icon={Sparkles}>What I Do</SectionTitle>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {WHAT_I_DO.map((item) => (
+            <li key={item} className="solar-card rounded-xl p-4 text-sm text-muted">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </Reveal>
 
-          <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">
-            What I Do
-          </h2>
-          <ul className="list-disc pl-5 text-slate-700 space-y-2 marker:text-blue-500">
-            <li>Build agentic AI systems with multi-step reasoning and planning capabilities</li>
-            <li>Fine-tune Small Language Models for knowledge-aware inference</li>
-            <li>Design RAG systems and knowledge graph-powered search engines</li>
-            <li>Optimize inference pipelines for production deployment</li>
-            <li>Develop voice AI agents with low-latency inference</li>
-            <li>Research and implement coreference resolution and entity linking</li>
-          </ul>
-
-          <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">
-            Education
-          </h2>
-          <p className="text-slate-700 leading-relaxed">
-            <strong>B.Tech. in Computer Science and Engineering</strong> from <strong>Indian Institute of Technology, Hyderabad</strong> (2020-2024, Grade: 8.52) with a Minor in Entrepreneurship (Grade: 8.92).
-          </p>
-
-          <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">
-            Research & Recognition
-          </h2>
-          <p className="text-slate-700 leading-relaxed">
-            Published research on <strong>Multi-Object Segmented Arbitrary Stylization Using CLIP</strong> at ICCV Workshop 2023. JEE Advanced AIR 1689, JEE Mains AIR 2345. Passionate about advancing trustworthy, interpretable, and efficient AI systems.
-          </p>
+      <Reveal>
+        <SectionTitle icon={GraduationCap}>Education</SectionTitle>
+        <div className="space-y-3">
+          {EDUCATION.map((e) => (
+            <div key={e.degree} className="solar-card flex flex-col gap-1 rounded-xl p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="font-semibold text-fg">{e.degree}</p>
+                <p className="text-sm text-muted">{e.school} · Grade {e.grade}</p>
+              </div>
+              <span className="text-sm font-medium text-sun">{e.period}</span>
+            </div>
+          ))}
         </div>
-      </motion.div>
+      </Reveal>
+
+      <Reveal>
+        <SectionTitle icon={Award}>Achievements</SectionTitle>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {ACHIEVEMENTS.map((a) => (
+            <li key={a.title} className="solar-card rounded-xl p-4">
+              <div className="flex items-start justify-between gap-3">
+                <p className="font-semibold text-fg">{a.title}</p>
+                <span className="chip rounded-full px-2 py-0.5 text-xs">{a.year}</span>
+              </div>
+              <p className="mt-1 text-sm text-muted">{a.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+
+      <Reveal>
+        <SectionTitle icon={Users}>Leadership</SectionTitle>
+        <ul className="list-disc space-y-2 pl-5 text-muted marker:text-sun">
+          {LEADERSHIP.map((l) => (
+            <li key={l}>{l}</li>
+          ))}
+        </ul>
+      </Reveal>
     </PageLayout>
   );
 }

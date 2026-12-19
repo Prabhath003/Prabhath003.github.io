@@ -57,20 +57,20 @@ export function PageChatNavigation({ question }: PageChatNavigationProps) {
         aria-expanded={isOpen}
         aria-haspopup="menu"
         className={cn(
-          "flex w-full items-center justify-between gap-4 rounded-full border-2 bg-white/90 text-left backdrop-blur-sm transition-all duration-200",
+          "flex w-full items-center justify-between gap-4 rounded-full border-2 bg-surface-strong text-left backdrop-blur-sm transition-all duration-200",
           "px-5 py-3 sm:px-6",
           isOpen
-            ? "border-blue-400 shadow-xl"
-            : "border-slate-300 hover:border-slate-400 shadow-lg"
+            ? "border-sun/60 shadow-xl"
+            : "border-line hover:border-sun/50 shadow-lg"
         )}
       >
-        <span className="flex-1 text-sm text-slate-700 line-clamp-2">
+        <span className="flex-1 text-sm text-muted line-clamp-2">
           {question}
         </span>
         <span
           className={cn(
             "flex-shrink-0 rounded-lg p-2 transition-all duration-200",
-            isOpen ? "text-blue-600 bg-blue-50" : "text-slate-400"
+            isOpen ? "text-sun bg-sun-soft" : "text-muted"
           )}
           aria-hidden
         >

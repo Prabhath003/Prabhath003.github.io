@@ -20,3 +20,4 @@
 - [ ] Checked on a phone-sized viewport (≈375px) and desktop
 - [ ] No new console errors
 - [ ] Links open the right place (external links in a new tab)
+- [ ] Looks right in both light and dark mode

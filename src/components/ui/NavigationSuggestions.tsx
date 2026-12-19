@@ -83,9 +83,9 @@ export function NavigationSuggestions({
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="rounded-lg border border-slate-200 bg-white/95 backdrop-blur-md p-3 shadow-xl max-h-96 overflow-y-auto"
+        className="rounded-lg border border-line bg-surface-strong backdrop-blur-md p-3 shadow-xl max-h-96 overflow-y-auto"
       >
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">
           Suggestions
         </p>
         <ul className="flex flex-col gap-1">
@@ -99,16 +99,16 @@ export function NavigationSuggestions({
                   aria-current={isCurrent ? "page" : undefined}
                   className={cn(
                     "flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm transition-all",
-                    "focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
+                    "focus:outline-none focus-visible:ring-2 focus-visible:ring-sun",
                     isCurrent
-                      ? "bg-blue-50 text-blue-700"
-                      : "text-slate-700 hover:bg-blue-50 hover:text-blue-600"
+                      ? "bg-sun-soft text-sun"
+                      : "text-muted hover:bg-sun-soft hover:text-sun"
                   )}
                 >
                   <span className="flex-shrink-0 opacity-80">{ICONS[item.id]}</span>
                   <span className="flex-1 font-medium">{item.question}</span>
                   {isCurrent && (
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-500">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-sun">
                       You&apos;re here
                     </span>
                   )}

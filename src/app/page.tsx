@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { UpdateBanner } from "@/components/landing/UpdateBanner";
 import { IntroSection } from "@/components/landing/IntroSection";
 import { ChatbotNavigation } from "@/components/landing/ChatbotNavigation";
-import { NeuralNetworkBackground } from "@/components/landing/NeuralNetworkBackground";
+import { SolarSystem } from "@/components/visuals/SolarSystem";
 import { LoadingScreen } from "@/components/landing/LoadingScreen";
 import { Footer } from "@/components/layout/Footer";
 
@@ -14,7 +14,7 @@ const INTRO_SEEN_KEY = "portfolio:intro-seen";
 /**
  * Landing Page
  * - Welcome screen (first visit in a browser session only)
- * - Neural Network animated background
+ * - Animated solar system background (sun, flares, planets)
  * - Intro + chatbot-style navigation, revealed right after the welcome screen
  * - Update banner at top (in portrait it appears once you scroll)
  * - Footer with contacts and projects
@@ -67,7 +67,7 @@ export default function Home() {
   const reveal = { delay: 0.15, duration: 0.5 };
 
   return (
-    <div className="flex flex-col overflow-x-hidden bg-white text-slate-900">
+    <div className="flex flex-col overflow-x-hidden text-fg">
       {/* Welcome screen */}
       <AnimatePresence>
         {showIntro !== false && (
@@ -76,12 +76,15 @@ export default function Home() {
       </AnimatePresence>
 
       <main className="relative min-h-screen w-full flex flex-col overflow-hidden lg:flex-row pt-20 sm:pt-16 lg:pt-0 lg:h-screen">
-        {/* Neural Network Background - mounts after the welcome screen */}
-        {ready && (
-          <div className="absolute inset-0 z-0">
-            <NeuralNetworkBackground />
-          </div>
-        )}
+        {/* Solar system background */}
+        <motion.div
+          className="absolute inset-0 z-0"
+          initial={{ opacity: 0, scale: 1.08 }}
+          animate={ready ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.08 }}
+          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {ready && <SolarSystem variant="hero" />}
+        </motion.div>
 
         <div className="relative z-10 flex h-full w-full flex-col lg:flex-row items-center justify-center">
           <motion.div
@@ -110,7 +113,7 @@ export default function Home() {
         animate={ready && showBanner ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }}
         transition={{ duration: 0.4 }}
         className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-          scrollY > 40 ? "bg-white/80 backdrop-blur-md border-b border-slate-200/70" : ""
+          scrollY > 40 ? "bg-bg/75 backdrop-blur-md border-b border-line" : ""
         }`}
         style={{ pointerEvents: ready && showBanner ? "auto" : "none" }}
       >

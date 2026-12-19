@@ -4,8 +4,8 @@
 export const SITE = {
   url: "https://prabhath003.github.io",
   name: "Prabhath Chellingi",
-  title: "Prabhath Chellingi — ML Research Engineer",
+  title: "Prabhath Chellingi — Machine Learning Engineer",
   description:
-    "Portfolio of Prabhath Chellingi, ML Research Engineer and Founding ML Engineer at GiKA.ai: LLM fine-tuning, agentic AI, knowledge graphs, RAG and voice AI.",
+    "Prabhath Chellingi — Machine Learning Engineer and Founding ML Engineer at GiKA.ai, building LLM systems, agentic AI, knowledge graphs, RAG and voice AI.",
   image: "/profile.png",
 } as const;

@@ -80,8 +80,8 @@ export function UpdateBanner() {
           onClick={handlePrevious}
           className={cn(
             "flex-shrink-0 rounded-lg p-2 transition-all duration-200",
-            "hover:bg-white/40 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500",
-            "text-slate-700 hover:text-blue-600"
+            "hover:bg-sun-soft hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sun",
+            "text-muted hover:text-sun"
           )}
           aria-label="Previous update"
         >
@@ -99,13 +99,13 @@ export function UpdateBanner() {
               transition={{ duration: 0.4 }}
               className="flex min-w-0 flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-3 text-center sm:text-left rounded-lg px-2 py-1"
             >
-              <p className="max-w-full truncate text-sm font-semibold text-slate-900 sm:text-base sm:flex-shrink-0">
+              <p className="max-w-full truncate text-sm font-semibold text-fg sm:text-base sm:flex-shrink-0">
                 {currentUpdate.title}
               </p>
-              <p className="hidden sm:block text-xs text-slate-600 sm:text-sm whitespace-nowrap" aria-hidden>
+              <p className="hidden sm:block text-xs text-muted sm:text-sm whitespace-nowrap" aria-hidden>
                 —
               </p>
-              <p className="max-w-full min-w-0 truncate text-xs text-slate-600 sm:text-sm">
+              <p className="max-w-full min-w-0 truncate text-xs text-muted sm:text-sm">
                 {currentUpdate.description}
               </p>
             </motion.div>
@@ -117,8 +117,8 @@ export function UpdateBanner() {
           onClick={handleNext}
           className={cn(
             "flex-shrink-0 rounded-lg p-2 transition-all duration-200",
-            "hover:bg-white/40 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500",
-            "text-slate-700 hover:text-blue-600"
+            "hover:bg-sun-soft hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sun",
+            "text-muted hover:text-sun"
           )}
           aria-label="Next update"
         >

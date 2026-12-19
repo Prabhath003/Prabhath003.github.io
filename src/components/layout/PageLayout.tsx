@@ -7,35 +7,42 @@ import { Home } from "lucide-react";
 import { UpdateBanner } from "@/components/landing/UpdateBanner";
 import { Footer } from "@/components/layout/Footer";
 import { PageChatNavigation } from "@/components/ui/PageChatNavigation";
+import { SolarSystem } from "@/components/visuals/SolarSystem";
 import { getPageQuestion } from "@/lib/utils/navigation";
-import { cn } from "@/lib/utils/cn";
 
 interface PageLayoutProps {
   title: string;
+  /** Optional one-line intro under the title */
+  subtitle?: string;
   children: React.ReactNode;
 }
 
 /**
  * PageLayout Component
- * Shared layout for all portfolio pages
- * Includes: Header (home button + update banner), Chat Navigation, Title, Content Area, Footer
+ * Shared shell for all inner pages: ambient sun in the corner, header (home + updates),
+ * chat-style navigation, titled content card, footer.
  */
-export function PageLayout({ title, children }: PageLayoutProps) {
+export function PageLayout({ title, subtitle, children }: PageLayoutProps) {
   const pathname = usePathname();
   const question = getPageQuestion(pathname);
 
   return (
-    <div className="flex flex-col min-h-screen bg-white text-slate-900">
+    <div className="relative flex min-h-screen flex-col text-fg">
+      {/* Ambient solar system, fixed behind everything */}
+      <div className="pointer-events-none fixed inset-0 z-0 opacity-80">
+        <SolarSystem variant="ambient" />
+      </div>
+
       {/* Header: home button + rotating updates */}
-      <header className="fixed top-0 left-0 right-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur-md">
+      <header className="fixed left-0 right-0 top-0 z-40 border-b border-line bg-bg/75 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 sm:px-6 lg:px-8">
           <Link
             href="/"
             aria-label="Back to home"
             title="Back to home"
-            className="flex-shrink-0 rounded-lg border border-slate-200 bg-white p-2.5 shadow-sm transition-all hover:border-slate-300 hover:shadow-md"
+            className="btn-ghost flex-shrink-0 rounded-lg p-2.5"
           >
-            <Home size={18} className="text-slate-700" />
+            <Home size={18} />
           </Link>
           <div className="min-w-0 flex-1">
             <UpdateBanner />
@@ -43,35 +50,36 @@ export function PageLayout({ title, children }: PageLayoutProps) {
         </div>
       </header>
 
-      {/* Main Content Area with padding for the fixed header */}
-      <main className="flex-1 pt-20 sm:pt-24">
-        {/* Chat Navigation */}
+      <main className="relative z-10 flex-1 pt-20 sm:pt-24">
         <div className="px-4 pt-4">
           <PageChatNavigation question={question} />
         </div>
 
-        {/* Content Box */}
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+        <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className={cn(
-              "rounded-2xl backdrop-blur-sm bg-white/50 border border-slate-200",
-              "p-5 sm:p-8 lg:p-12 min-h-96"
-            )}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="min-h-96 rounded-3xl border border-line bg-surface p-5 shadow-[0_20px_60px_-30px_var(--glow)] backdrop-blur-xl sm:p-8 lg:p-12"
           >
-            <h1 className="mb-8 text-3xl font-bold tracking-tight sm:text-4xl">
-              <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-600 bg-clip-text text-transparent">
-                {title}
-              </span>
-            </h1>
+            <header className="mb-8">
+              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                <span className="text-solar">{title}</span>
+              </h1>
+              {subtitle && <p className="mt-3 max-w-2xl text-muted">{subtitle}</p>}
+              <motion.div
+                aria-hidden
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ delay: 0.25, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-5 h-px origin-left bg-gradient-to-r from-gold via-sun to-transparent"
+              />
+            </header>
             {children}
           </motion.div>
         </div>
       </main>
 
-      {/* Footer */}
       <Footer />
     </div>
   );

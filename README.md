@@ -1,88 +1,72 @@
-# Prabhath Chellingi — Portfolio
+<div align="center">
 
-[![CI](https://github.com/Prabhath003/prabhath003.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/Prabhath003/prabhath003.github.io/actions/workflows/ci.yml)
+# ☀️ Prabhath Chellingi
+
+**Machine Learning Engineer — LLM Systems · Agentic AI · Knowledge Graphs**
+
+Founding ML Engineer at **GiKA.ai** · B.Tech CSE, **IIT Hyderabad**
+
+[**Portfolio**](https://prabhath003.github.io) ·
+[Resume](https://prabhath003.github.io/Prabhath-Chellingi-Resume.pdf) ·
+[LinkedIn](https://linkedin.com/in/prabhath-chellingi/) ·
+[GitHub](https://github.com/Prabhath003) ·
+[Email](mailto:prabhathchellingi2003@gmail.com)
+
 [![Deploy](https://github.com/Prabhath003/prabhath003.github.io/actions/workflows/nextjs.yml/badge.svg)](https://github.com/Prabhath003/prabhath003.github.io/actions/workflows/nextjs.yml)
 
-Personal portfolio of an ML Research Engineer — live at **https://prabhath003.github.io**.
+</div>
 
-Built with Next.js (App Router, static export), React, TypeScript, Tailwind CSS v4,
-Framer Motion and Zustand. Hosted on GitHub Pages.
+---
 
-## Quick start
+## About me
 
-Requires Node.js 20.9+ (the version in `.nvmrc` is what CI uses).
+I build AI systems that reason, act and stay grounded in facts. At GiKA.ai I work on agents that
+plan and use real tools, fine-tune small language models to reason over knowledge graphs, and design
+graph-augmented retrieval that reduces hallucinations. Before that, I did computer-vision research at
+OnePlus/Oppo R&D, contributing to an ICCV'23 workshop paper.
 
-```bash
-npm ci
-```
+## What I've built
 
-```bash
-npm run dev
-```
+**At GiKA.ai** — Founding ML Engineer (Jun 2024 – present), ML Intern (Mar – Jun 2024)
 
-Open http://localhost:3000.
+- **Agentic Planner** with terminal and web access that runs analytics workflows for fintech clients
+- **Voice AI Agent** for 1,500+ courses — sub-300ms latency, 90%+ intent accuracy
+- **Agentic JSON Builder** that fills 8,000+-key forms through retrieval, ~95% less manual effort
+- **SLM fine-tuning** (LLaMA3.1-8B, Gemma2-9B) to reason over knowledge-graph ontologies
+- **Knowledge-graph search** for e-commerce, plus agentic knowledge-graph construction
+- Product-enrichment pipeline, universal HTML → Markdown/JSON parser, JS-rendering web crawler
+- Coreference resolution & entity linking research (GPT-4, LLaMA3, SpanBERT, LingMess)
 
-| Script              | What it does                                         |
-| ------------------- | ---------------------------------------------------- |
-| `npm run dev`       | Local dev server with hot reload                     |
-| `npm run lint`      | ESLint (Next.js + TypeScript rules)                  |
-| `npm run typecheck` | TypeScript type-check, no output                     |
-| `npm run build`     | Static export to `out/`                              |
-| `npm run start`     | Serve the built `out/` folder locally                |
-| `npm run check`     | Lint + type-check + build — the same gate CI runs    |
+**Open source**
 
-## Project structure
+- [**AgenticRAG**](https://github.com/Prabhath003/AgenticRAG) — agentic retrieval with chunk-level traversal and document jumping over 10K+ docs; +25% factual accuracy
+- [**LLM Inference Server**](https://github.com/Prabhath003/model-inference-server) — GPU-optimized Hugging Face serving with dynamic model offloading; 10+ concurrent GPU tasks, an Ollama alternative
 
-```
-src/
-├── app/                    # Routes (App Router). One folder per page.
-│   ├── layout.tsx          # Root layout: fonts, site-wide SEO metadata
-│   ├── page.tsx            # Landing page
-│   ├── <route>/page.tsx    # About, Experience, Projects, Skills, Contact, Resume
-│   ├── <route>/layout.tsx  # Per-page <title> / description
-│   ├── sitemap.ts          # → /sitemap.xml
-│   └── robots.ts           # → /robots.txt
-├── components/
-│   ├── landing/            # Landing-only pieces (intro, chatbot nav, background, banner)
-│   ├── layout/             # Shared page shell (PageLayout, Footer)
-│   └── ui/                 # Reusable UI (navigation suggestions, page chat nav)
-├── lib/
-│   ├── constants/          # ✏️  Site CONTENT lives here
-│   ├── hooks/              # Reusable React hooks
-│   ├── stores/             # Zustand global state
-│   └── utils/              # Small helpers
-└── types/                  # Shared TypeScript types
-public/                     # Static assets (profile photo, resume PDF, favicon)
-docs/                       # Resume LaTeX source and notes
-.github/                    # CI/CD workflows, PR & issue templates, Dependabot, CODEOWNERS
-```
+**Research**
 
-## Updating content
+- **MOSAIC** — Multi-Object Segmented Arbitrary Image Stylization, ICCV'23 workshop (OnePlus/Oppo R&D)
+- **Edge model compression** — 8x smaller, 11x fewer FLOPs for Dumoulin-style CNNs
+- **RamayanaGPT** — graph-based retrieval for QA under Prof. Saketha Nath, IIT Hyderabad
+- **MixerMLP forecasting** — financial time series, MSE 1.3 × 10⁻³
 
-Most edits don't touch any components:
+## Skills
 
-| To change…                       | Edit                                   |
-| -------------------------------- | -------------------------------------- |
-| Projects                         | `src/lib/constants/projects.ts`        |
-| Rotating updates banner          | `src/lib/constants/updates.ts`         |
-| Contact links (email, LinkedIn…) | `src/lib/constants/contact.ts`         |
-| Articles (shown once they have a `link`) | `src/lib/constants/blogs.ts`   |
-| Navigation questions             | `src/lib/constants/navigation.ts`      |
-| Site title / description / URL   | `src/lib/constants/site.ts`            |
-| Resume PDF                       | `public/Prabhath-ML-Research-Resume.pdf` |
+`Python` `C++` `Java` `JavaScript` `SQL` · `PyTorch` `TensorFlow` `FastAPI` `Flask` `Celery` `OpenCV` `ROS` ·
+`Hugging Face` `LangChain` `vLLM` `BitsAndBytes` · `Neo4j` `OpenSearch` `MongoDB` `Docker` `Playwright` `Git`
 
-## Workflow: branches, PRs and deployment
+## Highlights
 
-1. Create a branch from `main` (`feat/…`, `fix/…`, `content/…`).
-2. Open a pull request. The template has a short checklist.
-3. **CI** (`.github/workflows/ci.yml`) runs lint, type-check and a full build on every PR.
-4. Merge when CI is green. Pushing to `main` triggers **Deploy**
-   (`.github/workflows/nextjs.yml`), which re-runs the checks, builds and publishes to GitHub Pages.
+- 📄 ICCV'23 workshop paper (MOSAIC)
+- 🎓 IIT Hyderabad — B.Tech CSE (8.52), Minor in Entrepreneurship (8.92)
+- 🏆 JEE Advanced AIR 1689 · JEE Mains AIR 2345
+- 🥇 Top 5 finalist, Novus X.0 prototype competition
+- 🤖 Core member, Robotix (IITH Robotics Club)
 
-Dependabot opens grouped weekly PRs for npm packages and GitHub Actions; they go through the same CI.
+## Let's talk
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for conventions.
+Open to conversations about LLM systems, agents and knowledge-aware AI.
+Reach me at **prabhathchellingi2003@gmail.com** or [book a slot](https://calendly.com/prabhathchellingi2003/let-s-connect).
 
-## License
+---
 
-[MIT](LICENSE)
+<sub>This repository is the source of my portfolio site. Notes for maintaining it are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).</sub>

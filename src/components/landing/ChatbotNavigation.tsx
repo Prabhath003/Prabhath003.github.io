@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, Zap } from "lucide-react";
+import { Send, Sun } from "lucide-react";
 import { NAV_ITEMS } from "@/lib/constants/navigation";
 import { NavigationSuggestions } from "@/components/ui/NavigationSuggestions";
 import { usePortfolioStore } from "@/lib/stores/usePortfolioStore";
@@ -13,6 +13,12 @@ import { cn } from "@/lib/utils/cn";
 const ROTATING_ITEMS = NAV_ITEMS.filter((item) => item.href !== "/");
 const TYPING_SPEED_MS = 30;
 const PAUSE_MS = 2500;
+
+const STATS = [
+  { value: "10K+", label: "Docs in agentic RAG" },
+  { value: "<300ms", label: "Voice AI latency" },
+  { value: "8,000+", label: "Keys auto-filled" },
+];
 
 interface ChatbotNavigationProps {
   /** Typing begins once the section is visible */
@@ -80,21 +86,17 @@ export function ChatbotNavigation({ start = true }: ChatbotNavigationProps) {
       variants={containerVariants}
       initial="hidden"
       animate={start ? "visible" : "hidden"}
-      className={cn(
-        "backdrop-blur-sm bg-white/8 rounded-lg",
-        "relative flex flex-col justify-center gap-6 px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16",
-        "w-full max-w-lg"
-      )}
+      className="relative flex w-full max-w-lg flex-col justify-center gap-6 px-5 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16"
     >
       {/* Header */}
       <div className="space-y-2">
         <div className="flex items-center gap-2">
-          <Zap size={20} className="text-yellow-500" />
-          <h2 className="text-sm font-semibold uppercase tracking-widest text-slate-600">
+          <Sun size={20} className="text-gold animate-[spin_12s_linear_infinite]" />
+          <h2 className="text-sm font-semibold uppercase tracking-widest text-muted">
             Interactive Assistant
           </h2>
         </div>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-muted">
           Ask me anything about my background, projects, or skills
         </p>
       </div>
@@ -109,8 +111,8 @@ export function ChatbotNavigation({ start = true }: ChatbotNavigationProps) {
       >
         <div
           className={cn(
-            "rounded-lg border-2 border-slate-200/70 bg-gray-50 p-4 transition-all duration-200",
-            isShowingSuggestions && "border-blue-400 shadow-lg"
+            "solar-card rounded-xl p-4",
+            isShowingSuggestions && "border-sun/60 shadow-[0_12px_40px_-12px_var(--glow)]"
           )}
         >
           {/* Typed question (tap to open suggestions) */}
@@ -122,10 +124,10 @@ export function ChatbotNavigation({ start = true }: ChatbotNavigationProps) {
             aria-label="Show suggested questions"
             className="block min-h-12 w-full text-left"
           >
-            <span className="text-base text-slate-700 sm:text-lg">
+            <span className="text-base text-fg sm:text-lg">
               {current.question.slice(0, charIndex)}
               {isTyping && (
-                <span className="ml-1 inline-block h-6 w-1 animate-pulse bg-blue-600 align-middle" />
+                <span className="caret h-6" aria-hidden />
               )}
             </span>
           </button>
@@ -140,9 +142,8 @@ export function ChatbotNavigation({ start = true }: ChatbotNavigationProps) {
               }}
               aria-label={`Explore: ${current.label}`}
               className={cn(
-                "inline-flex items-center gap-2 rounded-lg px-4 py-2 font-semibold transition-all duration-200",
-                "bg-blue-600 text-white hover:bg-blue-700 hover:shadow-md",
-                "focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                "btn-solar inline-flex items-center gap-2 rounded-lg px-4 py-2 font-semibold",
+                "focus:outline-none focus-visible:ring-2 focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
               )}
             >
               <span>Explore</span>
@@ -160,19 +161,19 @@ export function ChatbotNavigation({ start = true }: ChatbotNavigationProps) {
       </div>
 
       {/* Quick stats */}
-      <div className="grid grid-cols-3 gap-3 text-center text-xs sm:text-sm">
-        <div className="rounded-lg bg-blue-500/5 border border-blue-300/30 p-3 sm:p-4">
-          <div className="font-bold text-blue-600">8+</div>
-          <div className="text-slate-700 text-xs">ML Projects</div>
-        </div>
-        <div className="rounded-lg bg-purple-500/5 border border-purple-300/30 p-3 sm:p-4">
-          <div className="font-bold text-purple-600">1500+</div>
-          <div className="text-slate-700 text-xs">Courses Served</div>
-        </div>
-        <div className="rounded-lg bg-cyan-500/5 border border-cyan-300/30 p-3 sm:p-4">
-          <div className="font-bold text-cyan-600">&lt;300ms</div>
-          <div className="text-slate-700 text-xs">Voice AI Latency</div>
-        </div>
+      <div className="grid grid-cols-3 gap-3 text-center">
+        {STATS.map((stat, i) => (
+          <motion.div
+            key={stat.label}
+            initial={{ opacity: 0, y: 12 }}
+            animate={start ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+            transition={{ delay: 0.5 + i * 0.12, duration: 0.5 }}
+            className="solar-card rounded-xl p-3 sm:p-4"
+          >
+            <div className="text-solar text-base font-bold sm:text-lg">{stat.value}</div>
+            <div className="text-[11px] leading-tight text-muted sm:text-xs">{stat.label}</div>
+          </motion.div>
+        ))}
       </div>
 
       {/* Bottom hint */}
@@ -182,7 +183,7 @@ export function ChatbotNavigation({ start = true }: ChatbotNavigationProps) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="text-center text-xs text-slate-500"
+            className="text-center text-xs text-muted"
           >
             ✨ Hover or tap the question to see all suggestions
           </motion.p>

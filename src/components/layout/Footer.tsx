@@ -45,19 +45,19 @@ export function Footer() {
       icon: Mail,
       label: "Email",
       href: `mailto:${CONTACT_INFO.email}`,
-      color: "hover:text-red-600",
+      color: "hover:text-flare",
     },
     {
       icon: Linkedin,
       label: "LinkedIn",
       href: CONTACT_INFO.linkedin,
-      color: "hover:text-blue-700",
+      color: "hover:text-sun",
     },
     {
       icon: Github,
       label: "GitHub",
       href: CONTACT_INFO.github,
-      color: "hover:text-slate-900",
+      color: "hover:text-sun",
     },
     ...(CONTACT_INFO.twitter
       ? [
@@ -65,7 +65,7 @@ export function Footer() {
             icon: Twitter,
             label: "X / Twitter",
             href: CONTACT_INFO.twitter,
-            color: "hover:text-sky-500",
+            color: "hover:text-sun",
           },
         ]
       : []),
@@ -75,7 +75,7 @@ export function Footer() {
   const publishedBlogs = BLOGS.filter((blog) => blog.link);
 
   return (
-    <footer className={cn("bg-gradient-to-b from-slate-50 to-slate-100", "border-t border-slate-200")}>
+    <footer className="relative z-10 border-t border-line bg-surface backdrop-blur-md">
       <motion.div
         variants={containerVariants}
         initial="hidden"
@@ -87,8 +87,8 @@ export function Footer() {
           {/* Contact Section */}
           <motion.div variants={itemVariants} className="space-y-6">
             <div>
-              <h3 className="text-lg font-bold text-slate-900">Get In Touch</h3>
-              <p className="mt-2 text-sm text-slate-600">
+              <h3 className="text-lg font-bold text-fg">Get In Touch</h3>
+              <p className="mt-2 text-sm text-muted">
                 Let&apos;s collaborate on AI and ML projects that make a real impact.
               </p>
             </div>
@@ -104,7 +104,7 @@ export function Footer() {
                     : {})}
                   className={cn(
                     "inline-flex h-10 w-10 items-center justify-center rounded-lg",
-                    "bg-white border border-slate-200 transition-all duration-200",
+                    "bg-surface-strong border border-line transition-all duration-200",
                     "hover:shadow-md",
                     social.color
                   )}
@@ -116,13 +116,13 @@ export function Footer() {
             </div>
 
             {/* Email highlight */}
-            <div className="rounded-lg bg-blue-50 p-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+            <div className="rounded-lg bg-sun-soft p-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted">
                 Email
               </p>
               <a
                 href={`mailto:${CONTACT_INFO.email}`}
-                className="mt-1 break-all text-sm font-semibold text-blue-600 hover:underline"
+                className="mt-1 break-all text-sm font-semibold text-sun hover:underline"
               >
                 {CONTACT_INFO.email}
               </a>
@@ -132,18 +132,18 @@ export function Footer() {
           {/* Featured Projects */}
           <motion.div variants={itemVariants} className="space-y-4">
             <div className="flex items-center gap-2">
-              <Code2 size={20} className="text-purple-600" />
-              <h3 className="text-lg font-bold text-slate-900">Featured Projects</h3>
+              <Code2 size={20} className="text-sun" />
+              <h3 className="text-lg font-bold text-fg">Featured Projects</h3>
             </div>
             <ul className="space-y-2">
               {PROJECTS.slice(0, 5).map((project) => (
                 <li key={project.id}>
                   <Link
                     href={`/projects/#project-${project.id}`}
-                    className="group flex items-start gap-2 text-sm transition-colors duration-200 hover:text-purple-600"
+                    className="group flex items-start gap-2 text-sm transition-colors duration-200 hover:text-sun"
                   >
-                    <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-purple-400 group-hover:bg-purple-600" />
-                    <span className="leading-relaxed text-slate-700 group-hover:text-purple-600">
+                    <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gold group-hover:bg-sun" />
+                    <span className="leading-relaxed text-muted group-hover:text-sun">
                       {project.title}
                     </span>
                   </Link>
@@ -153,7 +153,7 @@ export function Footer() {
             <Link
               href="/projects"
               className={cn(
-                "inline-flex items-center gap-2 text-sm font-semibold text-purple-600",
+                "inline-flex items-center gap-2 text-sm font-semibold text-sun",
                 "hover:gap-3 transition-all duration-200"
               )}
             >
@@ -166,8 +166,8 @@ export function Footer() {
           {publishedBlogs.length > 0 && (
             <motion.div variants={itemVariants} className="space-y-4">
               <div className="flex items-center gap-2">
-                <BookOpen size={20} className="text-cyan-600" />
-                <h3 className="text-lg font-bold text-slate-900">Latest Articles</h3>
+                <BookOpen size={20} className="text-sun" />
+                <h3 className="text-lg font-bold text-fg">Latest Articles</h3>
               </div>
               <ul className="space-y-2">
                 {publishedBlogs.slice(0, 5).map((blog) => (
@@ -176,10 +176,10 @@ export function Footer() {
                       href={blog.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-start gap-2 text-sm transition-colors duration-200 hover:text-cyan-600"
+                      className="group flex items-start gap-2 text-sm transition-colors duration-200 hover:text-sun"
                     >
-                      <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cyan-400 group-hover:bg-cyan-600" />
-                      <span className="leading-relaxed text-slate-700 group-hover:text-cyan-600">
+                      <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gold group-hover:bg-sun" />
+                      <span className="leading-relaxed text-muted group-hover:text-sun">
                         {blog.title}
                       </span>
                     </a>
@@ -191,24 +191,24 @@ export function Footer() {
         </div>
 
         {/* Divider */}
-        <div className="my-8 border-t border-slate-200" />
+        <div className="my-8 border-t border-line" />
 
         {/* Bottom */}
         <motion.div variants={itemVariants} className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row">
-          <p className="text-sm text-slate-600">
-            © {new Date().getFullYear()} Prabhath Chellingi
+          <p className="text-sm text-muted">
+            © {new Date().getFullYear()} Prabhath Chellingi · Built under the sun ☀️
           </p>
           <div className="flex gap-6">
             <Link
               href="/resume"
-              className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-sun transition-colors"
             >
               <FileText size={14} />
               Resume
             </Link>
             <Link
               href="/contact"
-              className="text-sm text-slate-600 hover:text-slate-900 transition-colors"
+              className="text-sm text-muted hover:text-sun transition-colors"
             >
               Contact
             </Link>
