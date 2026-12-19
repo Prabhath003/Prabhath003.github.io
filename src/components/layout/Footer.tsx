@@ -8,6 +8,7 @@ import {
   Linkedin,
   Github,
   Twitter,
+  Instagram,
   ArrowRight,
   Code2,
   BookOpen,
@@ -63,9 +64,19 @@ export function Footer() {
       ? [
           {
             icon: Twitter,
-            label: "X / Twitter",
+            label: "X (Twitter)",
             href: CONTACT_INFO.twitter,
             color: "hover:text-sun",
+          },
+        ]
+      : []),
+    ...(CONTACT_INFO.instagram
+      ? [
+          {
+            icon: Instagram,
+            label: "Instagram",
+            href: CONTACT_INFO.instagram,
+            color: "hover:text-flare",
           },
         ]
       : []),

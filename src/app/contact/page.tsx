@@ -4,7 +4,7 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import Script from "next/script";
 import { motion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
-import { Mail, Linkedin, Github, Twitter, Phone } from "lucide-react";
+import { Mail, Linkedin, Github, Twitter, Instagram, Phone } from "lucide-react";
 import { CONTACT_INFO } from "@/lib/constants/contact";
 import { cn } from "@/lib/utils/cn";
 
@@ -46,9 +46,20 @@ export default function ContactPage() {
       ? [
           {
             icon: Twitter,
-            label: "X / Twitter",
-            value: "Follow me",
+            label: "X (Twitter)",
+            value: "@prabha003ch",
             href: CONTACT_INFO.twitter,
+            color: "text-sun bg-sun-soft",
+          },
+        ]
+      : []),
+    ...(CONTACT_INFO.instagram
+      ? [
+          {
+            icon: Instagram,
+            label: "Instagram",
+            value: "@ai.byprabhath",
+            href: CONTACT_INFO.instagram,
             color: "text-sun bg-sun-soft",
           },
         ]

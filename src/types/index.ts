@@ -73,5 +73,6 @@ export interface ContactInfo {
   linkedin: string;
   github: string;
   twitter?: string;
+  instagram?: string;
   calendly: string;
 }

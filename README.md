@@ -10,6 +10,8 @@ Founding ML Engineer at **GiKA.ai** · B.Tech CSE, **IIT Hyderabad**
 [Resume](https://prabhath003.github.io/Prabhath-Chellingi-Resume.pdf) ·
 [LinkedIn](https://linkedin.com/in/prabhath-chellingi/) ·
 [GitHub](https://github.com/Prabhath003) ·
+[X](https://x.com/prabha003ch) ·
+[Instagram](https://www.instagram.com/ai.byprabhath/) ·
 [Email](mailto:prabhathchellingi2003@gmail.com)
 
 [![Deploy](https://github.com/Prabhath003/prabhath003.github.io/actions/workflows/nextjs.yml/badge.svg)](https://github.com/Prabhath003/prabhath003.github.io/actions/workflows/nextjs.yml)
