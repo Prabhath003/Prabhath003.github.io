@@ -7,5 +7,5 @@ export const SITE = {
   title: "Prabhath Chellingi — Machine Learning Engineer",
   description:
     "Prabhath Chellingi — Machine Learning Engineer and Founding ML Engineer at GiKA.ai, building LLM systems, agentic AI, knowledge graphs, RAG and voice AI.",
-  image: "/profile.png",
+  image: "/og-image.jpg",
 } as const;

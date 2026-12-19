@@ -38,7 +38,7 @@ src/
 │   ├── constants/         # ✏️ ALL CONTENT — edit these to update the site
 │   ├── hooks/  stores/  utils/
 └── types/
-public/                    # profile.png, Prabhath-Chellingi-Resume.pdf, favicon
+public/                    # profile.webp, og-image.jpg, Prabhath-Chellingi-Resume.pdf, favicon
 docs/                      # resume.tex and these notes
 ```
 
