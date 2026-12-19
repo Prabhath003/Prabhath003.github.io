@@ -37,9 +37,10 @@ export default function ProjectsPage() {
         {PROJECTS.map((project) => (
           <motion.div
             key={project.id}
+            id={`project-${project.id}`}
             variants={itemVariants}
             className={cn(
-              "rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-slate-100 p-6 hover:shadow-lg transition-all",
+              "scroll-mt-32 rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-slate-100 p-5 sm:p-6 hover:shadow-lg transition-all",
               "hover:border-blue-400"
             )}
           >
@@ -47,9 +48,9 @@ export default function ProjectsPage() {
               {/* Project Header */}
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">
+                  <h2 className="text-lg sm:text-xl font-bold text-slate-900 mb-2">
                     {project.title}
-                  </h3>
+                  </h2>
                   <p className="text-sm text-slate-600">{project.description}</p>
                 </div>
               </div>
@@ -57,7 +58,7 @@ export default function ProjectsPage() {
               {/* Tags/Technologies */}
               {project.tags && project.tags.length > 0 && (
                 <div className="flex flex-wrap gap-2">
-                  {project.tags.slice(0, 5).map((tag) => (
+                  {project.tags.map((tag) => (
                     <span
                       key={tag}
                       className="text-xs px-3 py-1 rounded-full bg-blue-100 text-blue-700"
@@ -69,7 +70,7 @@ export default function ProjectsPage() {
               )}
 
               {/* Links */}
-              <div className="flex gap-3 pt-2">
+              <div className="flex flex-wrap gap-4 pt-1 empty:hidden">
                 {project.link && (
                   <a
                     href={project.link}

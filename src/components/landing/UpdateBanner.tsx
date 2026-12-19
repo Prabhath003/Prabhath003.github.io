@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { UPDATES } from "@/lib/constants/updates";
@@ -10,8 +10,10 @@ import { cn } from "@/lib/utils/cn";
 /**
  * UpdateBanner Component
  * Displays scrolling updates from your resume/career
- * Auto-rotates every 2 seconds with left/right navigation
+ * Auto-rotates every few seconds (pauses on hover) with left/right navigation
  */
+const ROTATE_MS = 5000;
+
 export function UpdateBanner() {
   const {
     currentUpdateIndex,
@@ -21,6 +23,18 @@ export function UpdateBanner() {
   } = usePortfolioStore();
 
   const [isHovering, setIsHovering] = useState(false);
+  const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (resumeTimer.current) clearTimeout(resumeTimer.current);
+  }, []);
+
+  // Pause auto-play after a manual click, resume after a while
+  const pauseAutoPlay = () => {
+    setAutoPlayingUpdates(false);
+    if (resumeTimer.current) clearTimeout(resumeTimer.current);
+    resumeTimer.current = setTimeout(() => setAutoPlayingUpdates(true), 8000);
+  };
 
   const currentUpdate = UPDATES[currentUpdateIndex];
 
@@ -28,16 +42,14 @@ export function UpdateBanner() {
     setCurrentUpdateIndex(
       currentUpdateIndex === 0 ? UPDATES.length - 1 : currentUpdateIndex - 1
     );
-    setAutoPlayingUpdates(false);
-    setTimeout(() => setAutoPlayingUpdates(true), 5000); // Resume auto-play after 5 seconds
+    pauseAutoPlay();
   };
 
   const handleNext = () => {
     setCurrentUpdateIndex(
       currentUpdateIndex === UPDATES.length - 1 ? 0 : currentUpdateIndex + 1
     );
-    setAutoPlayingUpdates(false);
-    setTimeout(() => setAutoPlayingUpdates(true), 5000); // Resume auto-play after 5 seconds
+    pauseAutoPlay();
   };
 
   // Auto-play logic
@@ -48,7 +60,7 @@ export function UpdateBanner() {
       setCurrentUpdateIndex(
         currentUpdateIndex === UPDATES.length - 1 ? 0 : currentUpdateIndex + 1
       );
-    }, 2000);
+    }, ROTATE_MS);
 
     return () => clearInterval(interval);
   }, [currentUpdateIndex, isAutoPlayingUpdates, isHovering, setCurrentUpdateIndex]);
@@ -57,12 +69,12 @@ export function UpdateBanner() {
     <div
       className={cn(
         "relative w-full bg-transparent border-b border-transparent",
-        "px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-center"
+        "px-1 py-2 sm:px-6 sm:py-3 flex items-center justify-center"
       )}
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
     >
-      <div className="flex items-center justify-between gap-4 w-full max-w-4xl">
+      <div className="flex items-center justify-between gap-1 sm:gap-4 w-full max-w-4xl" aria-live="polite">
         {/* Left Arrow */}
         <button
           onClick={handlePrevious}
@@ -77,7 +89,7 @@ export function UpdateBanner() {
         </button>
 
         {/* Content - Text only with backdrop blur */}
-        <div className="min-w-0 flex-1 overflow-hidden px-4 py-3">
+        <div className="min-w-0 flex-1 overflow-hidden px-1 py-1 sm:px-4">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentUpdateIndex}
@@ -85,15 +97,15 @@ export function UpdateBanner() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.4 }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3 text-center sm:text-left backdrop-blur-sm bg-white/10 rounded-lg px-3 py-2"
+              className="flex min-w-0 flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-3 text-center sm:text-left rounded-lg px-2 py-1"
             >
-              <h3 className="text-sm font-semibold text-slate-900 sm:text-base whitespace-nowrap">
+              <p className="max-w-full truncate text-sm font-semibold text-slate-900 sm:text-base sm:flex-shrink-0">
                 {currentUpdate.title}
-              </h3>
-              <p className="hidden sm:block text-xs text-slate-600 sm:text-sm whitespace-nowrap">
+              </p>
+              <p className="hidden sm:block text-xs text-slate-600 sm:text-sm whitespace-nowrap" aria-hidden>
                 —
               </p>
-              <p className="text-xs text-slate-600 sm:text-sm line-clamp-1">
+              <p className="max-w-full min-w-0 truncate text-xs text-slate-600 sm:text-sm">
                 {currentUpdate.description}
               </p>
             </motion.div>

@@ -40,7 +40,7 @@ export default function ResumePage() {
         {/* Introduction */}
         <motion.div variants={itemVariants}>
           <p className="text-lg text-slate-700 leading-relaxed mb-6">
-            Here's my professional resume highlighting my experience in ML
+            Here&apos;s my professional resume highlighting my experience in ML
             research, AI development, and software engineering.
           </p>
         </motion.div>

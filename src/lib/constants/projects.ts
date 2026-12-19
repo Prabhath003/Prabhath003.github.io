@@ -1,14 +1,6 @@
 import { Project } from "@/types";
 
 /**
- * Project type extended with GitHub and demo links
- */
-interface ProjectExtended extends Project {
-  github?: string;
-  link?: string;
-}
-
-/**
  * Featured Projects - Displayed in the footer and projects page
  * Edit this array to showcase your projects
  */
@@ -18,8 +10,7 @@ export const PROJECTS: Project[] = [
     title: "AgenticRAG Framework",
     description: "Autonomous retrieval framework enabling chunk-level traversal and document jumping with adaptive context management, improving factual accuracy by 25%",
     tags: ["LLM", "RAG", "Knowledge Graphs", "Python"],
-    github: "https://github.com/Prabhath003/AgenticRAG.git",
-    link: "https://github.com/Prabhath003/AgenticRAG.git",
+    github: "https://github.com/Prabhath003/AgenticRAG",
   },
   {
     id: "2",
@@ -44,8 +35,7 @@ export const PROJECTS: Project[] = [
     title: "LLM Inference Server",
     description: "GPU-optimized inference server with dynamic model offloading for HuggingFace models, supporting 10+ concurrent tasks with OLLAMA alternative enhanced performance",
     tags: ["LLM", "vLLM", "FastAPI", "CUDA", "Docker"],
-    github: "https://github.com/Prabhath003/model-inference-server.git",
-    link: "https://github.com/Prabhath003/model-inference-server.git",
+    github: "https://github.com/Prabhath003/model-inference-server",
   },
   {
     id: "6",

@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import {
   Home,
@@ -12,6 +14,7 @@ import {
   FileText,
 } from "lucide-react";
 import { NAV_ITEMS } from "@/lib/constants/navigation";
+import { normalizePath } from "@/lib/utils/navigation";
 import { cn } from "@/lib/utils/cn";
 
 interface NavigationSuggestionsProps {
@@ -20,32 +23,38 @@ interface NavigationSuggestionsProps {
   className?: string;
 }
 
-/**
- * Get icon for a navigation item based on its ID
- */
-function getNavIcon(id: string) {
-  const iconMap: Record<string, React.ReactNode> = {
-    home: <Home size={18} />,
-    about: <User size={18} />,
-    projects: <Code size={18} />,
-    experience: <Briefcase size={18} />,
-    skills: <Zap size={18} />,
-    contact: <Mail size={18} />,
-    resume: <FileText size={18} />,
-  };
-  return iconMap[id] || null;
-}
+const ICONS: Record<string, React.ReactNode> = {
+  home: <Home size={18} />,
+  about: <User size={18} />,
+  projects: <Code size={18} />,
+  experience: <Briefcase size={18} />,
+  skills: <Zap size={18} />,
+  contact: <Mail size={18} />,
+  resume: <FileText size={18} />,
+};
 
 /**
  * NavigationSuggestions Component
  * Displays navigation suggestions in a dropdown format
- * Shows question-based navigation items with icons
+ * Shows question-based navigation items with icons; the current page is marked
  */
 export function NavigationSuggestions({
   isOpen,
   onSelect,
   className = "",
 }: NavigationSuggestionsProps) {
+  const currentPath = normalizePath(usePathname());
+  const navRef = useRef<HTMLElement>(null);
+
+  // On small screens the list can open below the fold: bring it into view
+  useEffect(() => {
+    if (!isOpen || !navRef.current) return;
+    const rect = navRef.current.getBoundingClientRect();
+    if (rect.bottom > window.innerHeight) {
+      navRef.current.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  }, [isOpen]);
+
   const containerVariants = {
     hidden: { opacity: 0, y: -10, scale: 0.95 },
     visible: {
@@ -53,11 +62,10 @@ export function NavigationSuggestions({
       y: 0,
       scale: 1,
       transition: {
-        staggerChildren: 0.05,
-        delayChildren: 0.1,
+        staggerChildren: 0.04,
+        delayChildren: 0.05,
       },
     },
-    exit: { opacity: 0, y: -10, scale: 0.95 },
   };
 
   const itemVariants = {
@@ -68,41 +76,48 @@ export function NavigationSuggestions({
   if (!isOpen) return null;
 
   return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      exit="exit"
-      className={cn(
-        "absolute left-0 right-0 w-full rounded-lg border border-white/40 bg-white/90 backdrop-blur-md p-3 shadow-lg",
-        "max-h-80 overflow-y-auto",
-        className
-      )}
-    >
-      <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
-        Suggestions
-      </p>
-      <div className="flex flex-col gap-2">
-        {NAV_ITEMS.map((item) => (
-          <motion.div key={item.id} variants={itemVariants}>
-            <Link href={item.href}>
-              <button
-                onClick={() => onSelect?.(item.href)}
-                className={cn(
-                  "w-full rounded-md px-3 py-2 text-left text-sm transition-all flex items-center gap-3",
-                  "text-slate-700 hover:bg-blue-50 hover:text-blue-600",
-                  "focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-0"
-                )}
-              >
-                <span className="text-slate-600 hover:text-blue-600 flex-shrink-0">
-                  {getNavIcon(item.id)}
-                </span>
-                <span className="font-medium flex-1">{item.question}</span>
-              </button>
-            </Link>
-          </motion.div>
-        ))}
-      </div>
-    </motion.div>
+    <div className={cn("absolute left-0 right-0 z-50 w-full pt-2", className)}>
+      <motion.nav
+        ref={navRef}
+        aria-label="Portfolio sections"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="rounded-lg border border-slate-200 bg-white/95 backdrop-blur-md p-3 shadow-xl max-h-96 overflow-y-auto"
+      >
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Suggestions
+        </p>
+        <ul className="flex flex-col gap-1">
+          {NAV_ITEMS.map((item) => {
+            const isCurrent = item.href === currentPath;
+            return (
+              <motion.li key={item.id} variants={itemVariants}>
+                <Link
+                  href={item.href}
+                  onClick={() => onSelect?.(item.href)}
+                  aria-current={isCurrent ? "page" : undefined}
+                  className={cn(
+                    "flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm transition-all",
+                    "focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
+                    isCurrent
+                      ? "bg-blue-50 text-blue-700"
+                      : "text-slate-700 hover:bg-blue-50 hover:text-blue-600"
+                  )}
+                >
+                  <span className="flex-shrink-0 opacity-80">{ICONS[item.id]}</span>
+                  <span className="flex-1 font-medium">{item.question}</span>
+                  {isCurrent && (
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-500">
+                      You&apos;re here
+                    </span>
+                  )}
+                </Link>
+              </motion.li>
+            );
+          })}
+        </ul>
+      </motion.nav>
+    </div>
   );
 }

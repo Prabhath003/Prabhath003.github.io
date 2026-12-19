@@ -89,30 +89,30 @@ export default function ExperiencePage() {
             key={idx}
             variants={itemVariants}
             className={cn(
-              "border-l-4 border-blue-500 pl-6 py-4",
-              "hover:bg-blue-50/50 transition-colors rounded-r-lg px-4"
+              "border-l-4 border-blue-500 py-4 pl-4 pr-2 sm:pl-6 sm:pr-4",
+              "hover:bg-blue-50/50 transition-colors rounded-r-lg"
             )}
           >
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
               <div>
-                <h3 className="text-lg font-bold text-slate-900">
+                <h2 className="text-lg font-bold text-slate-900">
                   {exp.role}
-                </h3>
+                </h2>
                 <p className="text-sm text-blue-600 font-semibold">
                   {exp.company}
                 </p>
               </div>
-              <span className="text-sm text-slate-600 font-medium">
+              <span className="text-sm text-slate-600 font-medium whitespace-nowrap">
                 {exp.period}
               </span>
             </div>
 
             <p className="text-slate-700 mb-4">{exp.description}</p>
 
-            <ul className="space-y-1">
+            <ul className="list-disc pl-5 space-y-1 marker:text-blue-400">
               {exp.highlights.map((highlight, i) => (
                 <li key={i} className="text-sm text-slate-600">
-                  • {highlight}
+                  {highlight}
                 </li>
               ))}
             </ul>

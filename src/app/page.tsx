@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { UpdateBanner } from "@/components/landing/UpdateBanner";
 import { IntroSection } from "@/components/landing/IntroSection";
@@ -9,112 +9,118 @@ import { NeuralNetworkBackground } from "@/components/landing/NeuralNetworkBackg
 import { LoadingScreen } from "@/components/landing/LoadingScreen";
 import { Footer } from "@/components/layout/Footer";
 
+const INTRO_SEEN_KEY = "portfolio:intro-seen";
+
 /**
  * Landing Page
- * Main portfolio landing page with:
- * - Loading screen with welcome message
+ * - Welcome screen (first visit in a browser session only)
  * - Neural Network animated background
- * - Animated content reveal with typing effects
- * - Update banner at top (hidden in portrait on mobile, shows on scroll)
- * - Split view: Intro + Chatbot Navigation
+ * - Intro + chatbot-style navigation, revealed right after the welcome screen
+ * - Update banner at top (in portrait it appears once you scroll)
  * - Footer with contacts and projects
  */
 export default function Home() {
-  const [loadingComplete, setLoadingComplete] = useState(false);
+  // null = not decided yet (before hydration), so server HTML and first client render match
+  const [showIntro, setShowIntro] = useState<boolean | null>(null);
   const [scrollY, setScrollY] = useState(0);
   const [isPortrait, setIsPortrait] = useState(false);
-  const [showBanner, setShowBanner] = useState(true);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(INTRO_SEEN_KEY) === "1";
+    } catch {
+      // storage unavailable (private mode etc.): just play the intro
+    }
+    const timer = setTimeout(() => setShowIntro(!seen), 0);
 
-    const handleResize = () => {
-      // Portrait: height > width
+    const handleScroll = () => setScrollY(window.scrollY);
+    const handleResize = () =>
       setIsPortrait(window.innerHeight > window.innerWidth);
-    };
-
-    // Initial check
-    handleResize();
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize);
+    const initTimer = setTimeout(() => {
+      handleScroll();
+      handleResize();
+    }, 0);
 
     return () => {
+      clearTimeout(timer);
+      clearTimeout(initTimer);
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
     };
   }, []);
 
-  // Banner visibility logic: hide in portrait initially, show when scrolling
-  useEffect(() => {
-    if (isPortrait) {
-      // In portrait: show banner after scrolling down 100px
-      setShowBanner(scrollY > 100);
-    } else {
-      // In landscape: always show banner
-      setShowBanner(true);
+  const handleIntroComplete = useCallback(() => {
+    try {
+      sessionStorage.setItem(INTRO_SEEN_KEY, "1");
+    } catch {
+      // ignore
     }
-  }, [scrollY, isPortrait]);
+    setShowIntro(false);
+  }, []);
+
+  const ready = showIntro === false;
+  // Portrait: show banner after scrolling down 100px. Landscape: always.
+  const showBanner = !isPortrait || scrollY > 100;
+  const reveal = { delay: 0.15, duration: 0.5 };
 
   return (
     <div className="flex flex-col overflow-x-hidden bg-white text-slate-900">
-      {/* Loading Screen */}
+      {/* Welcome screen */}
       <AnimatePresence>
-        {!loadingComplete && (
-          <LoadingScreen onComplete={() => setLoadingComplete(true)} />
+        {showIntro !== false && (
+          <LoadingScreen key="loading" onComplete={handleIntroComplete} />
         )}
       </AnimatePresence>
 
-      {/* Main Content Area - At least viewport height, grows if content needs more space */}
-      <main className="relative min-h-screen w-screen flex flex-col overflow-hidden lg:flex-row pt-20 sm:pt-16 lg:pt-0 lg:h-screen">
-        {/* Neural Network Background - Only mounts after loading screen completes */}
-        {loadingComplete && (
+      <main className="relative min-h-screen w-full flex flex-col overflow-hidden lg:flex-row pt-20 sm:pt-16 lg:pt-0 lg:h-screen">
+        {/* Neural Network Background - mounts after the welcome screen */}
+        {ready && (
           <div className="absolute inset-0 z-0">
             <NeuralNetworkBackground />
           </div>
         )}
 
-        {/* Content wrapper - Full viewport dimensions, centered */}
         <div className="relative z-10 flex h-full w-full flex-col lg:flex-row items-center justify-center">
-          {/* Intro Section - Appears when zoom begins (6s) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
-            animate={loadingComplete ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.98 }}
-            transition={{ delay: 6, duration: 0.5 }}
+            animate={ready ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.98 }}
+            transition={reveal}
             className="flex h-full w-full flex-col items-center justify-center"
           >
-            <IntroSection />
+            <IntroSection start={ready} />
           </motion.div>
 
-          {/* Chatbot Navigation - Appears when zoom begins (6s) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
-            animate={loadingComplete ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.98 }}
-            transition={{ delay: 6, duration: 0.5 }}
+            animate={ready ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.98 }}
+            transition={reveal}
             className="flex h-full w-full flex-col items-center justify-center"
           >
-            <ChatbotNavigation />
+            <ChatbotNavigation start={ready} />
           </motion.div>
         </div>
       </main>
 
-      {/* Update Banner - Fixed overlay at top, appears when zoom begins (6s) */}
-      {/* Hidden in portrait mode until scroll, always visible in landscape */}
+      {/* Update Banner - fixed overlay at top */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
-        animate={loadingComplete && showBanner ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }}
-        transition={{ delay: loadingComplete && !isPortrait ? 6 : 0, duration: 0.4 }}
-        className="fixed top-0 left-0 right-0 z-50"
+        animate={ready && showBanner ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }}
+        transition={{ duration: 0.4 }}
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
+          scrollY > 40 ? "bg-white/80 backdrop-blur-md border-b border-slate-200/70" : ""
+        }`}
+        style={{ pointerEvents: ready && showBanner ? "auto" : "none" }}
       >
         <UpdateBanner />
       </motion.div>
 
-      {/* Footer - Below viewport, fades in when zoom begins (6s) */}
       <motion.div
         initial={{ opacity: 0 }}
-        animate={loadingComplete ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ delay: 6, duration: 1.5 }}
+        animate={ready ? { opacity: 1 } : { opacity: 0 }}
+        transition={{ delay: 0.3, duration: 1 }}
         className="w-full"
       >
         <div className="h-32 lg:h-40"></div>

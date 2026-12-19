@@ -9,6 +9,6 @@ export const CONTACT_INFO: ContactInfo = {
   phone: "+91-9963771971",
   linkedin: "https://linkedin.com/in/prabhath-chellingi/",
   github: "https://github.com/Prabhath003",
-  twitter: "https://twitter.com/yourprofile",
+  // twitter: "https://x.com/<your-handle>", // add your handle to show the X/Twitter link
   calendly: "https://calendly.com/prabhathchellingi2003/let-s-connect",
 };

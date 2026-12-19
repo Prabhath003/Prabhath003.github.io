@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 interface Node {
   x: number;
@@ -36,7 +36,8 @@ interface Connection {
  */
 export function NeuralNetworkBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  // Kept in a ref: storing it in state re-ran the whole effect (rebuilding the network) on every mouse move
+  const mouseRef = useRef({ x: -9999, y: -9999 });
   const animationRef = useRef<number | null>(null);
   const nodesRef = useRef<Node[]>([]);
   const connectionsRef = useRef<Connection[]>([]);
@@ -125,7 +126,6 @@ export function NeuralNetworkBackground() {
       connectionsRef.current = [];
 
       const nodesPerLayer = layers;
-      let nodeIdx = 0;
 
       for (let layer = 0; layer < layers.length - 1; layer++) {
         const currentLayerStart = nodesPerLayer.slice(0, layer).reduce((a, b) => a + b, 0);
@@ -152,10 +152,11 @@ export function NeuralNetworkBackground() {
     // Mouse tracking
     const handleMouseMove = (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect();
-      setMousePos({
+      mouseRef.current = {
         x: e.clientX - rect.left,
         y: e.clientY - rect.top,
-      });
+      };
+      const mousePos = mouseRef.current;
 
       // Update hover state for nodes
       const hoverRadius = 80;
@@ -167,11 +168,17 @@ export function NeuralNetworkBackground() {
       });
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
 
     // Animation loop with three phases: initial reveal, zoom transition, then interactive floating
-    const animate = () => {
-      timeRef.current += 1;
+    // Time is measured in 60fps-equivalent "frames" so speed is the same on 60/120/144Hz screens
+    let lastTs: number | null = null;
+    const animate = (ts?: number) => {
+      const now = ts ?? performance.now();
+      const dt = lastTs === null ? 1 : Math.min((now - lastTs) / (1000 / 60), 3);
+      lastTs = now;
+      timeRef.current += dt;
+      const mousePos = mouseRef.current;
       const width = visualWidth;
       const height = visualHeight;
 
@@ -180,9 +187,9 @@ export function NeuralNetworkBackground() {
 
       // Phase timing
       const animationPhase = timeRef.current;
-      const layerRevealDuration = 60; // Faster reveal (was 150) - 5s instead of 12.5s
-      const initialRevealEnd = layers.length * layerRevealDuration; // ~300 frames for all layers (5s)
-      const zoomDuration = 100; // frames for zoom transition
+      const layerRevealDuration = 24; // frames per layer (~0.4s)
+      const initialRevealEnd = layers.length * layerRevealDuration; // ~2s for all layers
+      const zoomDuration = 120; // frames for zoom transition (~2s, eased)
       const zoomStart = initialRevealEnd;
       const zoomEnd = zoomStart + zoomDuration;
 
@@ -190,8 +197,9 @@ export function NeuralNetworkBackground() {
       let zoomLevel = 1;
       if (animationPhase >= zoomStart && animationPhase < zoomEnd) {
         // Smooth zoom transition from 1 to 2.5
-        const zoomProgress = (animationPhase - zoomStart) / zoomDuration;
-        zoomLevel = 1 + zoomProgress * 1.5; // Zoom from 1 to 2.5
+        const t = (animationPhase - zoomStart) / zoomDuration;
+        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // easeInOutCubic
+        zoomLevel = 1 + eased * 1.5; // Zoom from 1 to 2.5
       } else if (animationPhase >= zoomEnd) {
         zoomLevel = 2.5; // Stay zoomed in
       }
@@ -202,21 +210,18 @@ export function NeuralNetworkBackground() {
       ctx.scale(zoomLevel, zoomLevel);
       ctx.translate(-width / 2, -height / 2);
 
-      // Create wave-based activation pattern for phase 1
-      const waveSpeed = 0.02;
-      const waveIntensity = Math.sin(timeRef.current * waveSpeed) * 0.5 + 0.5;
 
       // Update and draw nodes
       nodesRef.current.forEach((node, i) => {
         // Update position (subtle movement)
-        node.y += node.vy;
+        node.y += node.vy * dt;
 
         // Keep nodes within bounds
         if (node.y < 50) node.y = 50;
         if (node.y > height - 50) node.y = height - 50;
 
         // Update pulse
-        node.pulse += 0.03;
+        node.pulse += 0.03 * dt;
 
         // Progressive column-by-column reveal animation with pronounced sequential activation
         // Each layer takes ~150 frames to fully reveal (~2.5s per layer at 60fps) for more visible activation wave
@@ -374,7 +379,7 @@ export function NeuralNetworkBackground() {
         cancelAnimationFrame(animationRef.current);
       }
     };
-  }, [mousePos]);
+  }, []);
 
   return (
     <canvas
