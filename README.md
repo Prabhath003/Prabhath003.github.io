@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+# ☀️ Prabhath Chellingi
 
-First, run the development server:
+**Machine Learning Engineer — LLM Systems · Agentic AI · Knowledge Graphs**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Founding ML Engineer at **GiKA.ai** · B.Tech CSE, **IIT Hyderabad**
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+[**Portfolio**](https://prabhath003.github.io) ·
+[Resume](https://prabhath003.github.io/Prabhath-Chellingi-Resume.pdf) ·
+[LinkedIn](https://linkedin.com/in/prabhath-chellingi/) ·
+[GitHub](https://github.com/Prabhath003) ·
+[X](https://x.com/prabha003ch) ·
+[Instagram](https://www.instagram.com/ai.byprabhath/) ·
+[Email](mailto:prabhathchellingi2003@gmail.com)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+[![Deploy](https://github.com/Prabhath003/prabhath003.github.io/actions/workflows/nextjs.yml/badge.svg)](https://github.com/Prabhath003/prabhath003.github.io/actions/workflows/nextjs.yml)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+</div>
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## About me
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+I build AI systems that reason, act and stay grounded in facts. At GiKA.ai I work on agents that
+plan and use real tools, fine-tune small language models to reason over knowledge graphs, and design
+graph-augmented retrieval that reduces hallucinations. Before that, I did computer-vision research at
+OnePlus/Oppo R&D, contributing to an ICCV'23 workshop paper.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## What I've built
 
-## Deploy on Vercel
+**At GiKA.ai** — Founding ML Engineer (Jun 2024 – present), ML Intern (Mar – Jun 2024)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Agentic Planner** with terminal and web access that runs analytics workflows for fintech clients
+- **Voice AI Agent** for 1,500+ courses — sub-300ms latency, 90%+ intent accuracy
+- **Agentic JSON Builder** that fills 8,000+-key forms through retrieval, ~95% less manual effort
+- **SLM fine-tuning** (LLaMA3.1-8B, Gemma2-9B) to reason over knowledge-graph ontologies
+- **Knowledge-graph search** for e-commerce, plus agentic knowledge-graph construction
+- Product-enrichment pipeline, universal HTML → Markdown/JSON parser, JS-rendering web crawler
+- Coreference resolution & entity linking research (GPT-4, LLaMA3, SpanBERT, LingMess)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Open source**
+
+- [**AgenticRAG**](https://github.com/Prabhath003/AgenticRAG) — agentic retrieval with chunk-level traversal and document jumping over 10K+ docs; +25% factual accuracy
+- [**LLM Inference Server**](https://github.com/Prabhath003/model-inference-server) — GPU-optimized Hugging Face serving with dynamic model offloading; 10+ concurrent GPU tasks, an Ollama alternative
+
+**Research**
+
+- **MOSAIC** — Multi-Object Segmented Arbitrary Image Stylization, ICCV'23 workshop (OnePlus/Oppo R&D)
+- **Edge model compression** — 8x smaller, 11x fewer FLOPs for Dumoulin-style CNNs
+- **RamayanaGPT** — graph-based retrieval for QA under Prof. Saketha Nath, IIT Hyderabad
+- **MixerMLP forecasting** — financial time series, MSE 1.3 × 10⁻³
+
+## Skills
+
+`Python` `C++` `Java` `JavaScript` `SQL` · `PyTorch` `TensorFlow` `FastAPI` `Flask` `Celery` `OpenCV` `ROS` ·
+`Hugging Face` `LangChain` `vLLM` `BitsAndBytes` · `Neo4j` `OpenSearch` `MongoDB` `Docker` `Playwright` `Git`
+
+## Highlights
+
+- 📄 ICCV'23 workshop paper (MOSAIC)
+- 🎓 IIT Hyderabad — B.Tech CSE (8.52), Minor in Entrepreneurship (8.92)
+- 🏆 JEE Advanced AIR 1689 · JEE Mains AIR 2345
+- 🥇 Top 5 finalist, Novus X.0 prototype competition
+- 🤖 Core member, Robotix (IITH Robotics Club)
+
+## Let's talk
+
+Open to conversations about LLM systems, agents and knowledge-aware AI.
+Reach me at **prabhathchellingi2003@gmail.com** or [book a slot](https://calendly.com/prabhathchellingi2003/let-s-connect).
+
+---
+
+<sub>This repository is the source of my portfolio site. Notes for maintaining it are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).</sub>

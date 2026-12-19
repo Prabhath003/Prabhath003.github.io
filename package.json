@@ -1,12 +1,15 @@
 {
-  "name": "myportfolio",
+  "name": "prabhath-portfolio",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "start": "npx serve out",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm run build"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.19",
@@ -29,5 +32,9 @@
     "eslint-config-next": "16.0.3",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "description": "Personal portfolio of Prabhath Chellingi (Next.js static export, deployed to GitHub Pages)",
+  "engines": {
+    "node": ">=20.9"
   }
 }

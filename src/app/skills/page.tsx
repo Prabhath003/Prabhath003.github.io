@@ -1,125 +1,43 @@
 "use client";
 
-import { PageLayout } from "@/components/layout/PageLayout";
 import { motion } from "framer-motion";
-import { cn } from "@/lib/utils/cn";
+import { PageLayout } from "@/components/layout/PageLayout";
+import { Reveal } from "@/components/ui/Reveal";
+import { SKILLS } from "@/lib/constants/skills";
 
 /**
- * Skills Page
- * Technical skills and expertise
+ * Skills Page (source: resume)
  */
 export default function SkillsPage() {
-  const skillCategories = [
-    {
-      category: "Programming Languages",
-      skills: [
-        "Python",
-        "C++",
-        "Java",
-        "JavaScript",
-        "SQL",
-        "HTML",
-        "CSS",
-      ],
-    },
-    {
-      category: "Frameworks & Libraries",
-      skills: [
-        "PyTorch",
-        "TensorFlow",
-        "Flask",
-        "Celery",
-        "OpenCV",
-        "FastAPI",
-        "LangChain",
-        "Hugging Face",
-      ],
-    },
-    {
-      category: "Tools & Platforms",
-      skills: [
-        "Git",
-        "Docker",
-        "pgAdmin4",
-        "Android Studio",
-        "OpenSearch",
-        "Neo4j",
-        "Playwright",
-        "MongoDB",
-        "Linux Shell Scripting",
-      ],
-    },
-    {
-      category: "Specialized ML Skills",
-      skills: [
-        "LLM Fine-tuning",
-        "Retrieval-Augmented Generation (RAG)",
-        "Knowledge Graphs",
-        "Agentic AI",
-        "vLLM",
-        "BitsAndBytes",
-        "Prompt Engineering",
-      ],
-    },
-    {
-      category: "ML Specializations",
-      skills: [
-        "Model Optimization",
-        "Inference Pipeline Design",
-        "Entity Linking",
-        "Coreference Resolution",
-        "Semantic Search",
-        "Vector Databases",
-      ],
-    },
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 },
-  };
-
   return (
     <PageLayout title="Technical Skills">
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="space-y-8"
-      >
-        {skillCategories.map((category) => (
-          <motion.div key={category.category} variants={itemVariants}>
-            <h3 className="text-lg font-bold text-slate-900 mb-4">
-              {category.category}
-            </h3>
-            <div className="flex flex-wrap gap-3">
-              {category.skills.map((skill) => (
-                <div
+      <div className="space-y-8">
+        {SKILLS.map((group, gi) => (
+          <Reveal key={group.category} delay={gi * 0.04}>
+            <h2 className="mb-4 text-lg font-bold text-fg">{group.category}</h2>
+            <motion.ul
+              className="flex flex-wrap gap-2 sm:gap-3"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={{ visible: { transition: { staggerChildren: 0.04 } } }}
+            >
+              {group.skills.map((skill) => (
+                <motion.li
                   key={skill}
-                  className={cn(
-                    "px-4 py-2 rounded-full text-sm font-semibold",
-                    "bg-gradient-to-r from-blue-100 to-purple-100",
-                    "text-slate-900 border border-blue-200",
-                    "hover:shadow-md transition-all"
-                  )}
+                  variants={{
+                    hidden: { opacity: 0, scale: 0.8 },
+                    visible: { opacity: 1, scale: 1 },
+                  }}
+                  className="chip rounded-full px-3 py-1.5 text-xs font-semibold sm:px-4 sm:py-2 sm:text-sm"
                 >
                   {skill}
-                </div>
+                </motion.li>
               ))}
-            </div>
-          </motion.div>
+            </motion.ul>
+          </Reveal>
         ))}
-      </motion.div>
+      </div>
     </PageLayout>
   );
 }
